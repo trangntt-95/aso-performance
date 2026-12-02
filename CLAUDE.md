@@ -49,6 +49,12 @@ Next.js 14 App Router, TypeScript, Tailwind, recharts. Chủ project: Trang (the
   GOOGLE_SERVICE_ACCOUNT_EMAIL/KEY của Vercel, rồi chạy script build/push bằng node con; `?dry=1&days=7` để thử,
   auth = header `x-upload-token` hoặc CRON_SECRET; SA của Vercel app-sheets-reader@fluid-root-490509-p3 đã có Viewer GA4 từ 31/10/2026;
   lần chạy thật đầu tiên trên Vercel 31/10/2026: 50 giây, 14 tab, GA4_daily_auto 5705 dòng).
+  **Lỗi 05/11–12/2026:** route chờ header `x-vercel-cron` mà Vercel không gửi → cron 401 mỗi ngày, GA4 (organic + paid)
+  đứng ở 04/11. Commit cf99313 nhận `user-agent: vercel-cron/1.0` / `x-vercel-cron-schedule` khi chưa có CRON_SECRET.
+  Hobby chỉ giữ runtime log 1 giờ → muốn kiểm tra cron thì gọi tay hoặc xem trang Cron Jobs.
+- Máy Mac mới (02/12/2026): OpenVPN Connect bật thì `api.vercel.com` timeout → tắt VPN khi `vercel deploy`/`env pull`.
+  Local dùng SA `sheets-api-service@formal-ember-490509-d8` (key ở `~/.secrets/aso-performance-sa-key.json`), đọc được sheet ASO.
+- Sau mỗi thay đổi: commit + push GitHub (Trang 02/12/2026), máy khác `git pull` trước khi làm.
   Đường dự phòng: GitHub Actions `.github/workflows/ga4-daily.yml` (08:20 + 12:20 VN; secrets GOOGLE_SERVICE_ACCOUNT_KEY,
   NET_VALUE_UPLOAD_TOKEN). SA = vercel-sheet-reader@green-alchemy-501610-i0 (Viewer trên GA4 348654457; key JSON ID 369c993a
   nằm trong Downloads của Trang và bản copy gitignored trong repo). Kiểm chứng 30/10/2026: số khớp bản BigQuery, ~90 token quota/ngày.
