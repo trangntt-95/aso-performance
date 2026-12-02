@@ -27,8 +27,13 @@ function authorized(req: Request): boolean {
   const key = url.searchParams.get('key')?.trim();
   if (cron && (bearer === cron || key === cron)) return true;
   if (token && (hdr === token || key === token)) return true;
-  // Vercel Cron không có CRON_SECRET: chấp nhận header riêng của Vercel.
-  if (!cron && req.headers.get('x-vercel-cron') === '1') return true;
+  // Vercel Cron khi chưa đặt CRON_SECRET: Vercel KHÔNG gửi header `x-vercel-cron` (kiểm lỗi này làm
+  // cron 401 mỗi ngày, GA4 đứng ở 04/11/2026). Theo docs Vercel, request cron có user-agent
+  // `vercel-cron/1.0` và header `x-vercel-cron-schedule` → nhận một trong hai.
+  if (!cron) {
+    const ua = req.headers.get('user-agent') ?? '';
+    if (/^vercel-cron\//i.test(ua) || req.headers.has('x-vercel-cron-schedule')) return true;
+  }
   return false;
 }
 
