@@ -35,13 +35,16 @@ Next.js 14 App Router, TypeScript, Tailwind, recharts. Chủ project: Trang (the
   (`?preview=1[&threshold=0.3]` xem HTML; không có preview thì gửi tới `DIGEST_TO` qua Resend). Chỉ keyword biến động ≥1 bậc
   ở L3/7/14/30, tách Paid/Organic, theo nước, chỉ position (bảng đầy đủ kèm users ở `/positions`).
   "Keyword chính" = mọi keyword category Brand + top 30 users L30 (bỏ Noise/Test/Unknown).
-  Người nhận = `DIGEST_TO` + `DIGEST_EXTRA_TO` (khanhvv@firegroup.io, 03/12/2026), gửi riêng từng người.
-  Resend chưa verify domain (from = onboarding@resend.dev) → chỉ gửi được tới trangnt@firegroup.io; người khác lỗi 403
-  cho tới khi verify domain ở resend.com/domains và đặt `DIGEST_FROM` theo domain đó.
+  **Từ 03/12/2026 email gửi bằng Google Apps Script, KHÔNG qua Resend/Vercel Cron:** project "ASO digest email (Khánh)"
+  trong Google trangnt@firegroup.io (script id 17FqRTv2_rwyg_t59LQYrlGf5k5vCwmGmH9qLCLpvyDZiHauGETw-8JWf), hàm
+  `sendAsoDigest` lấy `?preview=1` (subject = thẻ `<title>`) → GmailApp gửi khanhvv@firegroup.io, cc trangnt@; trigger
+  hằng ngày 9–10h VN (`installTrigger`). Đổi người nhận = sửa hằng TO/CC trong script.
+  Lý do: Resend chưa verify domain (from onboarding@resend.dev chỉ gửi được tới trangnt@, người khác 403); verify cần IT
+  thêm DNS Cloudflare firegroup.io. Route gửi Resend vẫn còn (gọi tay, `DIGEST_TO` + `DIGEST_EXTRA_TO`) nhưng đã bỏ cron.
 
 ## Cron trên Vercel (`vercel.json`, UTC)
 - `0 1 * * *` → `/api/net-value?refresh=1`
-- `0 2 * * *` → `/api/digest/positions` (09:00 VN)
+- (bỏ 03/12/2026) `/api/digest/positions` — email nay do Apps Script gửi, xem trên
 
 ## Pipeline hàng ngày (GA4 → BigQuery → sheet)
 **Nguyên tắc (Trang 30/10/2026): GitHub là gốc, Claude không được là mắt xích bắt buộc.** Dữ liệu chia 2 phần:

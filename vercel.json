@@ -3,10 +3,6 @@
     {
       "path": "/api/ga4-daily/run",
       "schedule": "20 1 * * *"
-    },
-    {
-      "path": "/api/digest/positions",
-      "schedule": "0 2 * * *"
     }
   ]
 }
