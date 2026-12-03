@@ -51,6 +51,7 @@ Next.js 14 App Router, TypeScript, Tailwind, recharts. Chủ project: Trang (the
   lần chạy thật đầu tiên trên Vercel 31/10/2026: 50 giây, 14 tab, GA4_daily_auto 5705 dòng).
   **Lỗi 05/11–12/2026:** route chờ header `x-vercel-cron` mà Vercel không gửi → cron 401 mỗi ngày, GA4 (organic + paid)
   đứng ở 04/11. Commit cf99313 nhận `user-agent: vercel-cron/1.0` / `x-vercel-cron-schedule` khi chưa có CRON_SECRET.
+  Deploy + chạy bù 03/12/2026 (gọi giả UA vercel-cron, 48 giây): GA4 organic + paid có số tới 02/12.
   Hobby chỉ giữ runtime log 1 giờ → muốn kiểm tra cron thì gọi tay hoặc xem trang Cron Jobs.
 - Máy Mac mới (02/12/2026): OpenVPN Connect bật thì `api.vercel.com` timeout → tắt VPN khi `vercel deploy`/`env pull`.
   Local dùng SA `sheets-api-service@formal-ember-490509-d8` (key ở `~/.secrets/aso-performance-sa-key.json`), đọc được sheet ASO.
