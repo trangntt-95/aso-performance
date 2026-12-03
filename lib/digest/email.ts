@@ -147,7 +147,7 @@ export function renderPositionDigestHtml(d: PositionDigest, dashboardUrl: string
       ${trendRows(surface) || '<tr><td colspan="6" style="padding:4px 6px;color:#94a3b8">—</td></tr>'}
     </table>`;
 
-  const html = `<!doctype html><html><body style="margin:0;padding:16px;background:#f1f5f9;font-family:-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif;color:#0f172a">
+  const html = `<!doctype html><html><head><meta charset="utf-8"><title>${subject.replace(/&/g, '&amp;').replace(/</g, '&lt;')}</title></head><body style="margin:0;padding:16px;background:#f1f5f9;font-family:-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif;color:#0f172a">
   <div style="max-width:860px;margin:0 auto;background:#fff;border:1px solid #e2e8f0;border-radius:10px;overflow:hidden">
     <div style="padding:14px 16px;border-bottom:1px solid #e2e8f0">
       <div style="font-size:11px;color:#64748b;text-transform:uppercase;letter-spacing:.06em">TrueProfit ASO · vị trí keyword chính</div>
