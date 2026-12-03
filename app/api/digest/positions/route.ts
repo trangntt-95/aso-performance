@@ -44,17 +44,28 @@ export async function GET(req: Request) {
     return new NextResponse(html, { headers: { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'no-store' } });
   }
 
-  const to = (process.env.DIGEST_TO ?? '')
-    .split(',')
-    .map((s) => s.trim())
-    .filter(Boolean);
+  // DIGEST_TO = người nhận chính (Sensitive trên Vercel); DIGEST_EXTRA_TO = người nhận thêm
+  // (vd khanhvv@firegroup.io từ 03/12/2026). Gửi riêng từng người: một địa chỉ lỗi không chặn người khác.
+  const parse = (v?: string) => (v ?? '').split(',').map((s) => s.trim()).filter(Boolean);
+  const to = [...parse(process.env.DIGEST_TO), ...parse(process.env.DIGEST_EXTRA_TO)].filter(
+    (addr, i, all) => all.findIndex((a) => a.toLowerCase() === addr.toLowerCase()) === i,
+  );
   if (to.length === 0) return NextResponse.json({ error: 'DIGEST_TO chưa set' }, { status: 500 });
 
-  try {
-    const sent = await sendViaResend({ to, subject, html });
-    return NextResponse.json({ ok: true, to, subject, id: sent.id, keywords: digest.groups.length, countryRows: digest.summary.countryRows, dataDate: digest.dataDate });
-  } catch (err) {
-    console.error('[digest/positions] send failed', err);
-    return NextResponse.json({ error: err instanceof Error ? err.message : String(err) }, { status: 502 });
-  }
+  const results = await Promise.all(
+    to.map(async (addr) => {
+      try {
+        const sent = await sendViaResend({ to: [addr], subject, html });
+        return { to: addr, ok: true, id: sent.id };
+      } catch (err) {
+        console.error('[digest/positions] send failed', addr, err);
+        return { to: addr, ok: false, error: err instanceof Error ? err.message : String(err) };
+      }
+    }),
+  );
+  const okAll = results.every((r) => r.ok);
+  return NextResponse.json(
+    { ok: okAll, results, subject, keywords: digest.groups.length, countryRows: digest.summary.countryRows, dataDate: digest.dataDate },
+    { status: results.some((r) => r.ok) ? 200 : 502 },
+  );
 }
