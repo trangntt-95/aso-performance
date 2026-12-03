@@ -35,6 +35,9 @@ Next.js 14 App Router, TypeScript, Tailwind, recharts. Chủ project: Trang (the
   (`?preview=1[&threshold=0.3]` xem HTML; không có preview thì gửi tới `DIGEST_TO` qua Resend). Chỉ keyword biến động ≥1 bậc
   ở L3/7/14/30, tách Paid/Organic, theo nước, chỉ position (bảng đầy đủ kèm users ở `/positions`).
   "Keyword chính" = mọi keyword category Brand + top 30 users L30 (bỏ Noise/Test/Unknown).
+  Người nhận = `DIGEST_TO` + `DIGEST_EXTRA_TO` (khanhvv@firegroup.io, 03/12/2026), gửi riêng từng người.
+  Resend chưa verify domain (from = onboarding@resend.dev) → chỉ gửi được tới trangnt@firegroup.io; người khác lỗi 403
+  cho tới khi verify domain ở resend.com/domains và đặt `DIGEST_FROM` theo domain đó.
 
 ## Cron trên Vercel (`vercel.json`, UTC)
 - `0 1 * * *` → `/api/net-value?refresh=1`
