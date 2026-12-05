@@ -73,6 +73,12 @@ Next.js 14 App Router, TypeScript, Tailwind, recharts. Chủ project: Trang (the
 với biến NET_VALUE_UPLOAD_TOKEN và network cho appstore-performance.vercel.app). Routine KHÔNG clone repo: bước -2 curl
 script từ https://appstore-performance.vercel.app/pipeline/*.mjs (prebuild chép scripts/net-value → public/pipeline).
 Sửa script → deploy Vercel là routine dùng bản mới. Debug: RemoteTrigger list_runs / get_run_log.
+**Routine ngừng sau 05/11/2026** (lần ghi NPI cuối 05/11 09:28 VN; Max bid cap "cập nhật 05/11"). 05/12/2026 không tìm thấy
+trang Routines trên claude.ai org TrueProfit (Ego Lite) nên chưa rõ nguyên nhân. Chạy bù tay 05/12 từ Claude Code Mac (connector
+TrueProfit GA + DA có sẵn trong session): bước 1–2 (NPI, 1243 dòng, 1567 install chín) + 7 (114 nước, kỳ 08–11/2026) + 10 (bidcap 1433 dòng).
+Token upload (Sensitive) không đọc lại được và Mac mới không có `.token` → ghi thẳng sheet bằng
+`scripts/net-value/sheet-direct.mjs` (SA local sheets-api-service@formal-ember có Editor trên sheet ASO; cùng layout 3 route upload,
+có mode `raw` thay /api/sheets/raw). Lệnh: `node scripts/net-value/sheet-direct.mjs netvalue|countries|bidcap <file> [dd/mm/yyyy]`.
 
 Prompt 18 bước: `scripts/net-value/prompt.md` (bản chạy local) và `scripts/net-value/routine-prompt.cloud.md` (bản cloud
 routine đang dùng, token từ env `NET_VALUE_UPLOAD_TOKEN`; đổi prompt thì cập nhật routine qua RemoteTrigger update). Cần 2 connector claude.ai: **TrueProfit-GA-MCP** (`ga_report_to_bq`) và
