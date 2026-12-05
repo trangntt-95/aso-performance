@@ -79,6 +79,9 @@ TrueProfit GA + DA có sẵn trong session): bước 1–2 (NPI, 1243 dòng, 156
 Token upload (Sensitive) không đọc lại được và Mac mới không có `.token` → ghi thẳng sheet bằng
 `scripts/net-value/sheet-direct.mjs` (SA local sheets-api-service@formal-ember có Editor trên sheet ASO; cùng layout 3 route upload,
 có mode `raw` thay /api/sheets/raw). Lệnh: `node scripts/net-value/sheet-direct.mjs netvalue|countries|bidcap <file> [dd/mm/yyyy]`.
+**Từ 06/12/2026 chạy hằng ngày trên Mac:** scheduled task Claude desktop `aso-npi-daily` (08:40 VN, lệch vài phút; Auto mode;
+chỉ chạy khi app Claude mở — tắt thì chạy lúc mở lại) theo `scripts/net-value/mac-daily-prompt.md` (bước GA4→BQ, NPI, nước,
+bidcap; ghi bằng sheet-direct). Dòng cuối NPI_OK / NPI_SKIP / NPI_FAIL. Phần GA4 vẫn do Vercel Cron.
 
 Prompt 18 bước: `scripts/net-value/prompt.md` (bản chạy local) và `scripts/net-value/routine-prompt.cloud.md` (bản cloud
 routine đang dùng, token từ env `NET_VALUE_UPLOAD_TOKEN`; đổi prompt thì cập nhật routine qua RemoteTrigger update). Cần 2 connector claude.ai: **TrueProfit-GA-MCP** (`ga_report_to_bq`) và
